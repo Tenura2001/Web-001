@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventor Yard – Adventure Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8ff;--card:#fff;--ink:#14213d;--mute:#51607f;--line:#dbe5fb;--blue:#2563ff;--yellow:#ffc933;--orange:#ff7a1a;--green:#22c55e;--teal:#0fb5a8;--sky:#38bdf8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1630;--card:#18234a;--ink:#f2f6ff;--mute:#aab8dc;--line:#2c3b70}}
+:root[data-theme="dark"]{--bg:#0e1630;--card:#18234a;--ink:#f2f6ff;--mute:#aab8dc;--line:#2c3b70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:500;overflow-x:hidden;
+background-image:radial-gradient(circle at 12% 8%,#ffc93333,transparent 40%),radial-gradient(circle at 90% 20%,#2563ff22,transparent 45%),radial-gradient(circle at 50% 100%,#22c55e1f,transparent 50%)}
+h1,h2,h3,.fd{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 40px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.6rem}
+.logo{width:40px;height:40px;border-radius:14px;background:var(--blue);display:grid;place-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chip{font-family:'Fredoka',sans-serif;font-weight:600;padding:.3rem .9rem;border-radius:999px;font-size:.9rem;display:inline-block}
+.title{text-align:center;margin:22px 0 6px;font-size:clamp(2rem,5vw,3.4rem)}
+.sub{text-align:center;color:var(--mute);font-size:1.1rem}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px}
+.node{cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;text-align:left;width:100%;font:inherit;color:inherit;padding:22px}
+.node:hover,.node.on{transform:translateY(-6px) scale(1.02)}
+.node[data-k=l1].on{border-color:var(--green);box-shadow:0 0 0 7px #22c55e33,0 16px 34px #22c55e45}
+.node[data-k=iot].on{border-color:var(--sky);box-shadow:0 0 0 7px #38bdf833,0 16px 34px #0fb5a845}
+.node[data-k=rob].on{border-color:var(--orange);box-shadow:0 0 0 7px #ff7a1a33,0 16px 34px #ff7a1a45}
+.l1{max-width:560px;margin:26px auto 0}
+.split{max-width:720px;margin:0 auto;position:relative}
+.split svg{display:block;width:100%}
+.banner{position:absolute;left:50%;top:48%;transform:translateX(-50%);background:#14213d;color:#ffc933;white-space:nowrap;font-size:clamp(.75rem,2vw,1rem)}
+.l2{display:grid;grid-template-columns:1fr 1fr;gap:56px;position:relative}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:54px;height:54px;border-radius:50%;background:#14213d;color:#ffc933;border:4px solid var(--bg);display:grid;place-items:center;font-size:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cap{margin-top:14px;border-radius:18px;padding:12px 14px}
+#detail{max-width:760px;margin:28px auto 0;padding:22px 26px;transition:border-color .3s}
+#detail ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#detail li{display:flex;gap:10px;align-items:flex-start}
+#detail li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem}
+.glow{stroke-dasharray:14 16;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-60}}
+.f1{animation:fl 5s ease-in-out infinite}.f2{animation:fl 6.5s ease-in-out -2s infinite}.f3{animation:fl 4.5s ease-in-out -1s infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(3deg)}}
+.deco{position:absolute;pointer-events:none}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media (max-width:720px){.l2{grid-template-columns:1fr;gap:20px}.vs{display:none}#detail ul{grid-template-columns:1fr}.deco{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- floating decor -->
+  <svg class="deco f1" style="right:12px;top:70px;width:92px" viewBox="0 0 200 230" aria-hidden="true">
+    <line x1="100" y1="12" x2="100" y2="40" stroke="#14213d" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="12" r="10" fill="#ff7a1a"/>
+    <rect x="35" y="38" width="130" height="95" rx="38" fill="#2563ff" stroke="#1b49c7" stroke-width="5"/><rect x="52" y="58" width="96" height="55" rx="26" fill="#0f1c47"/>
+    <circle cx="80" cy="85" r="11" fill="#5ef2c0"/><circle cx="120" cy="85" r="11" fill="#5ef2c0"/><path d="M88 102q12 9 24 0" stroke="#5ef2c0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="55" y="140" width="90" height="68" rx="28" fill="#ffc933" stroke="#d99f00" stroke-width="5"/><rect x="14" y="146" width="28" height="48" rx="14" fill="#ff7a1a"/><rect x="158" y="146" width="28" height="48" rx="14" fill="#ff7a1a"/>
+  </svg>
+  <svg class="deco f2" style="left:10px;top:150px;width:90px" viewBox="0 0 160 110" aria-hidden="true">
+    <rect x="4" y="10" width="152" height="92" rx="16" fill="#0fb5a8" stroke="#0a877d" stroke-width="5"/><rect x="18" y="4" width="70" height="12" rx="3" fill="#14213d"/><rect x="22" y="38" width="38" height="38" rx="6" fill="#14213d"/><circle cx="118" cy="40" r="12" fill="#e5e9f5"/><circle cx="80" cy="82" r="5" fill="#ffc933"/><circle cx="96" cy="82" r="5" fill="#ff7a1a"/>
+  </svg>
+
+  <div class="top">
+    <div class="brand fd">
+      <span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01"/></svg></span>
+      Inventor Yard
+    </div>
+    <span class="chip" style="background:#22c55e26;color:#128a3e">Ages 8–16 · No experience needed</span>
+  </div>
+
+  <h1 class="title">Your Tech Adventure Map</h1>
+  <p class="sub">One base camp. Two exciting paths. Tap a stop to light it up.</p>
+
+  <button class="node card l1 on" data-k="l1" aria-pressed="true">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span class="chip" style="background:var(--green);color:#fff">Level 1 Unlocked</span>
+      <span class="chip" style="background:var(--yellow);color:#14213d">Start here · Required</span>
+    </div>
+    <h2 style="font-size:1.9rem;margin-top:14px">Tech Explorer: Foundation</h2>
+    <div class="tags">
+      <span class="chip" style="background:#2563ff1f;color:var(--blue)">Arduino Basics</span>
+      <span class="chip" style="background:#ffc93340;color:#9a6f00">Block &amp; Text Coding</span>
+      <span class="chip" style="background:#22c55e26;color:#128a3e">LEDs, Sensors &amp; Circuits</span>
+    </div>
+  </button>
+
+  <div class="split" aria-hidden="true">
+    <svg viewBox="0 0 600 150" fill="none" stroke-linecap="round">
+      <path d="M300 0V40Q300 70 200 80Q100 90 100 150" stroke="#38bdf8" stroke-width="8" class="glow"/>
+      <path d="M300 40Q300 70 400 80Q500 90 500 150" stroke="#ff7a1a" stroke-width="8" class="glow"/>
+      <circle cx="300" cy="40" r="14" fill="#ffc933" stroke="#14213d" stroke-width="4"/>
+    </svg>
+    <span class="chip banner fd">Choose Your Adventure Path!</span>
+  </div>
+
+  <div class="l2">
+    <div class="vs fd" aria-hidden="true">VS</div>
+    <button class="node card" data-k="iot" style="background:linear-gradient(160deg,var(--card),#38bdf821)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span class="chip" style="background:var(--sky);color:#06344a">Level 2 · Path A</span>
+        <svg class="f3" width="56" height="44" viewBox="0 0 56 44"><path d="M14 38a12 12 0 010-24 16 16 0 0130-3 13 13 0 012 27z" fill="#38bdf8" stroke="#1f93c9" stroke-width="3"/><path d="M20 28q8-8 16 0M24 33q4-4 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <h2 style="font-size:1.9rem;margin-top:14px">IoT Innovator</h2>
+      <div class="cap" style="background:#0fb5a81f"><b class="fd" style="color:#0a877d">Final Capstone</b><br>Build Your Own Smart Weather Station</div>
+    </button>
+    <button class="node card" data-k="rob" style="background:linear-gradient(160deg,var(--card),#ff7a1a21)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span class="chip" style="background:var(--orange);color:#fff">Level 2 · Path B</span>
+        <svg class="f2" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="11" fill="#ff7a1a" stroke="#c4560a" stroke-width="3"/><circle cx="26" cy="26" r="4" fill="#fff"/><g stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"><path d="M26 4v8M26 40v8M4 26h8M40 26h8M10 10l6 6M36 36l6 6M42 10l-6 6M16 36l-6 6"/></g></svg>
+      </div>
+      <h2 style="font-size:1.9rem;margin-top:14px">Robotics Champion</h2>
+      <div class="cap" style="background:#ff7a1a1f"><b class="fd" style="color:#c4560a">Final Capstone</b><br>Build a Super-Fast Line Following Robot</div>
+    </button>
+  </div>
+
+  <div id="detail" class="card" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  var D={
+    l1:{c:'#22c55e',t:'Level 1: Tech Explorer, Foundation',b:'Your base camp. Every student starts here before choosing a path.',i:['Light up LEDs and read sensors with Arduino','Code with blocks, then move to text code','Build working circuits with your own hands','Earn the Level 1 badge and unlock both paths']},
+    iot:{c:'#0fb5a8',t:'IoT Innovator: Smart Weather Station',b:'Build a gadget that measures the weather and sends it live to the cloud and your phone.',i:['Measure temperature and humidity','Connect your project to Wi-Fi','See live data on your phone','Take your weather station home']},
+    rob:{c:'#ff7a1a',t:'Robotics Champion: Line Following Robot',b:'Build a robot that follows a track, then tune it to win races.',i:['Wire sensors and control motors','Program smart steering','Tune speed for faster laps','Join the racing challenge']}
+  };
+  var keys=['l1','iot','rob'],idx=0,timer=null,panel=document.getElementById('detail'),nodes=[].slice.call(document.querySelectorAll('.node'));
+  function show(k){
+    var d=D[k];panel.style.borderColor=d.c;
+    panel.innerHTML='<h3 style="font-size:1.7rem;color:'+d.c+'">'+d.t+'</h3><p style="margin-top:8px;color:var(--mute);font-size:1.05rem">'+d.b+'</p><ul>'+d.i.map(function(x){return '<li><b style="background:'+d.c+'">✓</b>'+x+'</li>'}).join('')+'</ul>';
+    nodes.forEach(function(n){var on=n.dataset.k===k;n.classList.toggle('on',on);n.setAttribute('aria-pressed',on)});
+    idx=keys.indexOf(k);
+  }
+  function auto(){clearInterval(timer);timer=setInterval(function(){show(keys[(idx+1)%3])},4500)}
+  function stop(){clearInterval(timer);clearTimeout(window._r);window._r=setTimeout(auto,12000)}
+  nodes.forEach(function(n){
+    ['click','mouseenter','focus'].forEach(function(ev){n.addEventListener(ev,function(){show(n.dataset.k);stop()})});
+  });
+  show('l1');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)auto();
+})();
+</script>
+</body>
+</html>
